@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Global base styles ──────────────────────────────────── */
+
+@layer base {
+
+  /* Smooth scroll for anchor navigation */
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-gray-900;
+  }
+
+  /* Focus rings for keyboard navigation (a11y) */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+
+  /* Selection highlight matches brand */
+  ::selection {
+    @apply bg-accent/10 text-gray-900;
+  }
+}
+
+/* ── Global transitions ──────────────────────────────────── */
+
+@layer components {
+
+  a,
+  button {
+    @apply transition-colors duration-300;
+  }
+}
