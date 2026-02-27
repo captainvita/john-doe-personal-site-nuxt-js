@@ -8,7 +8,7 @@
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   devtools: { enabled: true },
-  modules: ['@nuxtjs/tailwindcss', '@nuxt/content'],
+  modules: ["nitro-cloudflare-dev"],
 
   /* ── Global <head> defaults ────────────────────────────── */
   app: {
@@ -45,7 +45,8 @@ export default defineNuxtConfig({
 
   /* ── Deployment ────────────────────────────────────────── */
   nitro: {
-    preset: 'cloudflare-pages-static',
+    preset: "cloudflare_module",
+
     /* Security headers applied to every response */
     routeRules: {
       '/**': {
@@ -56,6 +57,11 @@ export default defineNuxtConfig({
         },
       },
     },
+
+    cloudflare: {
+      deployConfig: true,
+      nodeCompat: true
+    }
   },
 
   /* ── Styling ───────────────────────────────────────────── */
