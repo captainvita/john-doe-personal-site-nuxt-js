@@ -45,7 +45,7 @@ export default defineNuxtConfig({
 
   /* ── Deployment ────────────────────────────────────────── */
   nitro: {
-    preset: 'cloudflare-pages',
+    preset: 'cloudflare-pages-static',
     /* Security headers applied to every response */
     routeRules: {
       '/**': {
